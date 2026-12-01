@@ -10,7 +10,7 @@ The ROS master runs on a laptop. The laptop reads the gamepad and launches the r
 
 ```mermaid
 flowchart LR
-    GP[USB gamepad] -->|USB| JOY
+    GP[PS3 controller] -->|USB| JOY
 
     subgraph PC["Laptop (robotpc) · ROS master"]
         JOY["joy_node<br/>/joy"]
@@ -40,6 +40,8 @@ flowchart LR
 
 ![Wiring diagram](docs/wiring.svg)
 
+Pi 4, Uno and gearmotor artwork from the [Fritzing parts library](https://github.com/fritzing/fritzing-parts) (CC BY-SA 3.0). LiDAR, motor shield and battery are photos of this robot.
+
 ## Hardware
 
 | Part | Used for |
@@ -53,7 +55,7 @@ flowchart LR
 | Wheel encoder sensors | Left and right wheel ticks for odometry |
 | LiPo battery pack | Motor power |
 | Acrylic 2WD and 4WD chassis kits | Frame |
-| USB gamepad | Teleoperation |
+| PS3 controller (USB) | Teleoperation |
 
 ## How it evolved
 
