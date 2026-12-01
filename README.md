@@ -4,39 +4,8 @@ A gamepad-driven four-wheeled robot I built in 2022 on **ROS Noetic**, with a Ra
 
 ![4WD build with LiDAR](docs/images/03-4wd-lidar-motor-shield.png)
 
-## Architecture
+## Wiring
 
-The ROS master runs on a laptop. The laptop reads the gamepad and launches the robot's nodes on the Raspberry Pi over Wi-Fi. The Pi turns gamepad input into a compact direction message and forwards it over USB serial to the Arduino, which drives the four motors and publishes wheel encoder ticks back to ROS.
-
-```mermaid
-flowchart LR
-    GP[PS3 controller] -->|USB| JOY
-
-    subgraph PC["Laptop (robotpc) · ROS master"]
-        JOY["joy_node<br/>/joy"]
-        RVIZ[RViz]
-    end
-
-    subgraph PI["Raspberry Pi 4 · ROS Noetic"]
-        SIMP["joy_simplify.py<br/>/joy → /dpad"]
-        SER["rosserial serial_node<br/>/dev/ttyACM0 @ 57600"]
-        LID["LiDAR driver<br/>/scan"]
-    end
-
-    subgraph ARD["Arduino Uno + Adafruit Motor Shield"]
-        FW["rosserial firmware<br/>sub /dpad · pub /left_tick, /right_tick"]
-    end
-
-    JOY -- Wi-Fi --> SIMP
-    SIMP --> SER
-    SER <-->|USB serial| FW
-    FW --> M["4 × TT gearmotors"]
-    ENC[Wheel encoders] --> FW
-    LIDAR[2D LiDAR] -->|USB| LID
-    LID -. Wi-Fi .-> RVIZ
-```
-
-### Wiring
 
 ![Wiring diagram](docs/wiring.svg)
 
