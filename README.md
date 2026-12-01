@@ -40,7 +40,7 @@ flowchart LR
 
 ![Wiring diagram](docs/wiring.svg)
 
-Pi 4, Uno and gearmotor artwork from the [Fritzing parts library](https://github.com/fritzing/fritzing-parts) (CC BY-SA 3.0). LiDAR, motor shield and battery are photos of this robot.
+Pi 4, Uno and gearmotor artwork from the [Fritzing parts library](https://github.com/fritzing/fritzing-parts) (CC BY-SA 3.0). LiDAR, motor shield and battery are photos of this robot; the controller is a product photo.
 
 ## Hardware
 
